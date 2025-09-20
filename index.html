@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хаус Роблокс</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-purple-200 min-h-screen flex flex-col">
+
+  <!-- Навигация -->
+  <header class="flex justify-between items-center p-6 bg-white shadow-md">
+    <h1 class="text-2xl font-bold text-purple-700">Хаус Роблокс</h1>
+    <div id="auth-buttons" class="space-x-4">
+      <button onclick="showLogin()" class="text-purple-600 hover:underline">Войти</button>
+      <button onclick="showRegister()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Зарегистрироваться</button>
+    </div>
+    <div id="logout-button" class="hidden">
+      <span class="mr-4 text-gray-600" id="username-display"></span>
+      <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Выйти</button>
+    </div>
+  </header>
+
+  <!-- Предупреждение -->
+  <div id="alert" class="text-center bg-yellow-200 text-yellow-900 p-3 hidden">
+    Пожалуйста, зарегистрируйтесь, чтобы подать анкету.
+  </div>
+
+  <!-- Контент -->
+  <main class="flex-grow flex items-center justify-center">
+    <div class="text-center">
+      <h2 class="text-4xl font-bold text-purple-800 mb-6">Добро пожаловать в Хаус Роблокс!</h2>
+      <button id="form-button" onclick="submitForm()" class="bg-purple-600 text-white px-6 py-3 rounded text-lg hover:bg-purple-700 transition disabled:opacity-50" disabled>
+        Оставить анкету
+      </button>
+    </div>
+  </main>
+
+  <!-- Модальное окно Вход -->
+  <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+    <div class="bg-white p-6 rounded shadow-lg w-80">
+      <h3 class="text-xl font-bold mb-4">Вход</h3>
+      <input type="text" id="login-username" placeholder="Имя пользователя" class="w-full mb-3 px-3 py-2 border rounded">
+      <button onclick="login()" class="bg-purple-600 text-white px-4 py-2 rounded w-full hover:bg-purple-700">Войти</button>
+      <button onclick="closeModals()" class="mt-2 text-gray-500 hover:underline w-full">Отмена</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно Регистрация -->
+  <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+    <div class="bg-white p-6 rounded shadow-lg w-80">
+      <h3 class="text-xl font-bold mb-4">Регистрация</h3>
+      <input type="text" id="register-username" placeholder="Имя пользователя" class="w-full mb-3 px-3 py-2 border rounded">
+      <button onclick="register()" class="bg-purple-600 text-white px-4 py-2 rounded w-full hover:bg-purple-700">Зарегистрироваться</button>
+      <button onclick="closeModals()" class="mt-2 text-gray-500 hover:underline w-full">Отмена</button>
+    </div>
+  </div>
+
+  <!-- Скрипт -->
+  <script>
+    const loginModal = document.getElementById('login-modal');
+    const registerModal = document.getElementById('register-modal');
+    const formButton = document.getElementById('form-button');
+    const alertBox = document.getElementById('alert');
+    const authButtons = document.getElementById('auth-buttons');
+    const logoutButton = document.getElementById('logout-button');
+    const usernameDisplay = document.getElementById('username-display');
+
+    // Проверка статуса входа при загрузке
+    window.onload = () => {
+      const user = localStorage.getItem('user');
+      if (user) {
+        formButton.disabled = false;
+        alertBox.classList.add('hidden');
+        authButtons.classList.add('hidden');
+        logoutButton.classList.remove('hidden');
+        usernameDisplay.textContent = `Привет, ${user}`;
+      } else {
+        formButton.disabled = true;
+        alertBox.classList.remove('hidden');
+        authButtons.classList.remove('hidden');
+        logoutButton.classList.add('hidden');
+      }
+    };
+
+    function showLogin() {
+      loginModal.classList.remove('hidden');
+    }
+
+    function showRegister() {
+      registerModal.classList.remove('hidden');
+    }
+
+    function closeModals() {
+      loginModal.classList.add('hidden');
+      registerModal.classList.add('hidden');
+    }
+
+    function login() {
+      const username = document.getElementById('login-username').value.trim();
+      if (username) {
+        localStorage.setItem('user', username);
+        location.reload();
+      }
+    }
+
+    function register() {
+      const username = document.getElementById('register-username').value.trim();
+      if (username) {
+        localStorage.setItem('user', username);
+        location.reload();
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('user');
+      location.reload();
+    }
+
+    function submitForm() {
+      // Замените на свою Google форму:
+      window.location.href = 'https://forms.gle/your-google-form-link';
+    }
+  </script>
+</body>
+</html>
